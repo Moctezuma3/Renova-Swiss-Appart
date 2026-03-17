@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Renova Swiss | Rénovation d'appartement en Suisse romande</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#CC0000",
+                        "background-light": "#F8F8F8",
+                        "background-dark": "#1A1A1A",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* ============================================================
+           BASE OVERRIDES — harmonisation avec index.html
+        ============================================================ */
+        :root {
+            --red: #CC0000;
+            --red-h: #AA0000;
+            --black: #1A1A1A;
+            --g50: #F8F8F8;
+            --g100: #F0F0F0;
+            --g200: #E8E8E8;
+            --g600: #666666;
+            --g800: #333333;
+            --sh-sm: 0 2px 12px rgba(0,0,0,0.06);
+            --sh-lg: 0 24px 64px rgba(0,0,0,0.14);
+            --tr: 0.3s ease;
+        }
+
+        body {
+            color: #1A1A1A;
+            background: #FFFFFF;
+            line-height: 1.6;
+        }
+
+        /* === HEADER === */
+        header {
+            position: fixed !important;
+            top: 0; left: 0; right: 0;
+            background: rgba(255,255,255,0.97) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            border-bottom: none !important;
+            box-shadow: 0 1px 0 #E8E8E8 !important;
+        }
+        header.scrolled { box-shadow: 0 2px 16px rgba(0,0,0,0.08) !important; }
+        .glass-effect {
+            background: rgba(255,255,255,0.97) !important;
+            backdrop-filter: blur(20px) !important;
+        }
+        /* Header brand text */
+        header h1 { color: #1A1A1A; }
+
+        /* Logo mark — carré rouge avec icône maison */
+        .logo-mark-sq {
+            width: 34px; height: 34px;
+            background: #CC0000;
+            border-radius: 7px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-mark-sq svg { width: 18px; height: 18px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* Nav links */
+        header nav a {
+            color: #666666 !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            padding: 7px 13px !important;
+            border-radius: 6px !important;
+            transition: all 0.3s ease;
+        }
+        header nav a:hover {
+            color: #1A1A1A !important;
+            background: #F0F0F0 !important;
+        }
+
+        /* Header CTA button */
+        header .flex.items-center.gap-4 button {
+            background: #CC0000 !important;
+            border-radius: 7px !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+        }
+        header .flex.items-center.gap-4 button:hover {
+            background: #AA0000 !important;
+            box-shadow: 0 4px 14px rgba(204,0,0,0.28) !important;
+            transform: translateY(-1px);
+        }
+
+        /* === TYPOGRAPHY === */
+        h1.text-4xl { letter-spacing: -2px; font-weight: 900; }
+        section h2, footer h2 { letter-spacing: -1.5px; font-weight: 800; }
+
+        /* === HERO BUTTONS === */
+        section .flex.flex-col.sm\:flex-row.gap-4 button:first-child {
+            padding: 17px 34px !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            letter-spacing: -0.1px !important;
+        }
+        section .flex.flex-col.sm\:flex-row.gap-4 button:first-child:hover {
+            box-shadow: 0 8px 24px rgba(204,0,0,0.28) !important;
+            transform: translateY(-2px);
+        }
+        section .flex.flex-col.sm\:flex-row.gap-4 button:last-child {
+            padding: 17px 34px !important;
+            border-radius: 8px !important;
+            background: transparent !important;
+            border: 2px solid rgba(255,255,255,0.35) !important;
+            backdrop-filter: blur(8px) !important;
+            color: white !important;
+            font-weight: 600 !important;
+        }
+        section .flex.flex-col.sm\:flex-row.gap-4 button:last-child:hover {
+            background: rgba(255,255,255,0.15) !important;
+            border-color: rgba(255,255,255,0.7) !important;
+        }
+
+        /* === CARDS — border-radius & shadow === */
+        .rounded-3xl { border-radius: 16px !important; }
+        .rounded-2xl { border-radius: 16px !important; }
+        .shadow-xl { box-shadow: var(--sh-sm) !important; }
+
+        /* Card hover */
+        .hover\:-translate-y-2:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: var(--sh-lg) !important;
+        }
+
+        /* Location badges on project cards — pas rounded-full */
+        .absolute.top-4.right-4.bg-white\/90 {
+            border-radius: 4px !important;
+        }
+
+        /* Service card badges */
+        .bg-primary.text-white.text-\[10px\] {
+            border-radius: 4px !important;
+        }
+
+        /* === OUTLINE BUTTON (portfolio) === */
+        .border-2.border-slate-900 {
+            border-color: #E8E8E8 !important;
+            border-radius: 8px !important;
+            color: #1A1A1A !important;
+        }
+        .border-2.border-slate-900:hover {
+            border-color: #CC0000 !important;
+            color: #CC0000 !important;
+            background: transparent !important;
+        }
+
+        /* === TAGS / SECTION LABELS === */
+        span.text-primary.font-black.uppercase.text-sm {
+            font-size: 11px !important;
+            letter-spacing: 2px !important;
+            font-weight: 700 !important;
+        }
+
+        /* === FORM === */
+        section .bg-white.rounded-\[2rem\] {
+            border-radius: 16px !important;
+        }
+        section form select,
+        section form input[type="number"],
+        section form input[type="text"],
+        section form input[type="tel"],
+        section form input[type="email"] {
+            border-radius: 8px !important;
+            border: 1.5px solid #E8E8E8 !important;
+        }
+        section form select:focus,
+        section form input:focus {
+            border-color: #CC0000 !important;
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(204,0,0,0.12) !important;
+            --tw-ring-color: rgba(204,0,0,0.12) !important;
+        }
+        /* Form submit button */
+        section form button[type="submit"],
+        section form button:not([type]) {
+            background: #CC0000 !important;
+            border-radius: 8px !important;
+            font-weight: 700 !important;
+        }
+        section form button:not([type]):hover {
+            background: #AA0000 !important;
+            box-shadow: 0 8px 24px rgba(204,0,0,0.28) !important;
+        }
+
+        /* === FOOTER CTA BLOCK === */
+        footer .bg-primary.rounded-\[3rem\] {
+            border-radius: 16px !important;
+            background: #CC0000 !important;
+        }
+        footer .bg-primary.rounded-\[3rem\] button {
+            border-radius: 8px !important;
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            padding: 17px 34px !important;
+        }
+        footer .bg-primary.rounded-\[3rem\] button.bg-slate-900 {
+            background: #1A1A1A !important;
+        }
+        footer .bg-primary.rounded-\[3rem\] button.bg-white {
+            background: white !important;
+            color: #CC0000 !important;
+        }
+
+        /* === SECTION BACKGROUNDS fix for dark sections === */
+        section.bg-slate-900 { background-color: #1A1A1A !important; }
+        footer.bg-slate-900 { background-color: #1A1A1A !important; }
+
+        /* Budget dark card */
+        .bg-slate-900.rounded-3xl { background-color: #1A1A1A !important; }
+
+        /* Step line */
+        .step-line::after {
+            content: '';
+            position: absolute;
+            top: 1.25rem;
+            left: 2rem;
+            right: -2rem;
+            height: 2px;
+            background-color: #CC0000;
+            z-index: 0;
+        }
+
+        /* ── Simulateur ── */
+        #simulateur { padding: 110px 0; background: #1A1A1A; position: relative; overflow: hidden; }
+        #simulateur::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px); background-size: 60px 60px; pointer-events:none; }
+        .sim-wrap { position: relative; z-index: 1; }
+        .sim-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 44px; }
+        .sim-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+        .sim-field { display: flex; flex-direction: column; gap: 8px; }
+        .sim-field label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.6); letter-spacing: 0.5px; text-transform: uppercase; }
+        .sim-select-wrap { position: relative; }
+        .sim-select-wrap select { width: 100%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 13px 40px 13px 14px; color: #fff; font-size: 14px; appearance: none; -webkit-appearance: none; transition: border-color 0.3s ease; }
+        .sim-select-wrap select:focus { outline: none; border-color: #CC0000; background: rgba(255,255,255,0.1); }
+        .sim-select-wrap select option { background: #1a1a1a; }
+        .sim-select-wrap svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: rgba(255,255,255,0.5); fill: none; stroke-width: 2; pointer-events: none; }
+        .sim-range-wrap { display: flex; flex-direction: column; gap: 6px; }
+        .sim-range-top { display: flex; align-items: baseline; gap: 4px; }
+        .sim-range-val { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .sim-range-minmax { display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,0.35); }
+        #simulateur input[type="range"] { width: 100%; height: 4px; appearance: none; -webkit-appearance: none; background: rgba(255,255,255,0.18); border-radius: 2px; cursor: pointer; }
+        #simulateur input[type="range"]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; background: #CC0000; border-radius: 50%; cursor: pointer; }
+        #simulateur input[type="range"]:focus { outline: none; }
+        .sim-field input[type="text"] { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 13px 14px; color: #fff; font-size: 14px; transition: border-color 0.3s ease; }
+        .sim-field input[type="text"]::placeholder { color: rgba(255,255,255,0.3); }
+        .sim-field input[type="text"]:focus { outline: none; border-color: #CC0000; }
+        .sim-field-cta { justify-content: flex-end; }
+        .sim-btn { width: 100%; padding: 14px; background: #CC0000; color: #fff; border-radius: 10px; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s ease; border: none; cursor: pointer; }
+        .sim-btn svg { width: 16px; height: 16px; }
+        .sim-btn:hover { background: #AA0000; transform: translateY(-2px); box-shadow: 0 12px 36px rgba(204,0,0,0.4); }
+        .sim-result { display: none; margin-top: 28px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 32px; animation: fadeUp 0.4s ease; }
+        .sim-result.show { display: block; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        .sim-res-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 20px; }
+        .sim-res-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 16px; }
+        .sim-res-item { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 18px; }
+        .sim-res-lbl { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px; }
+        .sim-res-val { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .sim-res-val.green { color: #4ade80; }
+        .sim-res-val.red { color: #ff8080; }
+        .sim-res-note { font-size: 12px; color: rgba(255,255,255,0.35); margin-bottom: 20px; }
+        .sim-res-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+        .sim-res-btn-p { flex: 1; min-width: 200px; padding: 14px 20px; background: #CC0000; color: #fff; border-radius: 9px; font-size: 14px; font-weight: 600; text-align: center; transition: all 0.3s ease; text-decoration: none; }
+        .sim-res-btn-p:hover { background: #AA0000; transform: translateY(-2px); }
+        .sim-res-btn-s { padding: 14px 20px; border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 9px; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease; text-decoration: none; }
+        .sim-res-btn-s svg { width: 15px; height: 15px; }
+        .sim-res-btn-s:hover { background: rgba(255,255,255,0.06); }
+        @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr 1fr; } .sim-res-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) { .sim-grid { grid-template-columns: 1fr; } .sim-card { padding: 24px; } }
+
+        /* ── Logos Marquee ── */
+        .logos-marquee-section {
+            background: #fff;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 28px 0;
+            overflow: hidden;
+        }
+        .logos-marquee-wrap {
+            overflow: hidden;
+            position: relative;
+        }
+        .logos-marquee-wrap::before,
+        .logos-marquee-wrap::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 140px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .logos-marquee-wrap::before { left: 0; background: linear-gradient(to right, #fff 0%, transparent 100%); }
+        .logos-marquee-wrap::after  { right: 0; background: linear-gradient(to left,  #fff 0%, transparent 100%); }
+        .logos-track {
+            display: flex;
+            align-items: center;
+            gap: 56px;
+            width: max-content;
+            animation: logos-scroll 28s linear infinite;
+        }
+        @keyframes logos-scroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+        .logos-marquee-wrap:hover .logos-track { animation-play-state: paused; }
+        .logo-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: -0.3px;
+            color: #aaa;
+            white-space: nowrap;
+            filter: grayscale(1);
+            opacity: 0.5;
+            transition: opacity 200ms ease, filter 200ms ease;
+        }
+        .logo-item:hover { opacity: 0.85; filter: grayscale(0); }
+        .logo-item svg { flex-shrink: 0; }
+
+        /* ── Google Reviews ── */
+        .reviews-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-bottom: 52px;
+            padding: 24px 32px;
+            background: #f8f9fa;
+            border-radius: 16px;
+            border: 1px solid #eee;
+        }
+        .reviews-badge__score { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .reviews-badge__num {
+            font-size: 52px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1;
+            color: #1a1a1a;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .reviews-badge__stars {
+            display: flex;
+            gap: 3px;
+        }
+        .reviews-badge__stars svg {
+            width: 20px; height: 20px;
+            fill: #FBBC05;
+        }
+        .reviews-badge__count { font-size: 13px; color: #888; font-weight: 600; }
+        .reviews-badge__g { opacity: 0.7; }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        @media (max-width: 900px) { .reviews-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 600px) { .reviews-grid { grid-template-columns: 1fr; } }
+        .review-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            transition: box-shadow 200ms ease, transform 200ms ease;
+        }
+        .review-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.10); transform: translateY(-3px); }
+        .review-card__head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .review-avatar {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .review-name { font-weight: 700; font-size: 14px; color: #1a1a1a; line-height: 1.2; }
+        .review-date { font-size: 12px; color: #999; margin-top: 2px; }
+        .review-google-icon { margin-left: auto; flex-shrink: 0; }
+        .review-stars { color: #FBBC05; font-size: 16px; letter-spacing: 1px; }
+        .review-text { font-size: 14px; line-height: 1.7; color: #555; flex: 1; }
+
+        /* ── Section CTA button ── */
+        .section-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #CC0000;
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+            box-shadow: 0 4px 18px rgba(204,0,0,0.25);
+        }
+        .section-cta:hover {
+            background: #a80000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(204,0,0,0.35);
+        }
+        /* Variante sur fond sombre */
+        .section-cta--light {
+            background: #fff;
+            color: #CC0000;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+        }
+        .section-cta--light:hover {
+            background: #f5f5f5;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+        }
+
+        /* ── Scroll Stack Steps ── */
+        #steps-section {
+            background: #eeecea;
+            padding: 0;
+        }
+        .steps-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+        .steps-hdr {
+            text-align: center;
+            margin-bottom: 36px;
+            position: relative;
+            z-index: 50;
+        }
+        .steps-hdr h2 {
+            font-size: clamp(22px, 3vw, 40px);
+            letter-spacing: -1px;
+            color: #1a1a1a;
+            margin-bottom: 0;
+        }
+        .steps-stack {
+            position: relative;
+            width: 100%;
+            max-width: 660px;
+            height: 320px;
+        }
+        .step-card {
+            position: absolute;
+            inset: 0;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 36px 44px 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 16px 56px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+            overflow: hidden;
+            transform: translateY(110%);
+            will-change: transform;
+        }
+        .step-card--final {
+            background: #1a1a1a;
+        }
+        .step-card__bg-num {
+            position: absolute;
+            right: 28px;
+            top: 14px;
+            font-size: 90px;
+            font-weight: 900;
+            line-height: 1;
+            color: rgba(0,0,0,0.05);
+            pointer-events: none;
+            font-family: 'Space Grotesk', sans-serif;
+            user-select: none;
+        }
+        .step-card--final .step-card__bg-num { color: rgba(255,255,255,0.06); }
+        .step-card__icon {
+            width: 46px; height: 46px;
+            border-radius: 12px;
+            background: #CC0000;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            margin-bottom: 16px;
+            flex-shrink: 0;
+        }
+        .step-card__icon--gold { background: #c8941a; }
+        .step-card__icon .material-symbols-outlined { font-size: 22px; }
+        .step-card__body { flex: 1; }
+        .step-card__title {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+        .step-card--final .step-card__title { color: #ffffff; }
+        .step-card__desc {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #666;
+            margin-bottom: 0;
+        }
+        .step-card--final .step-card__desc { color: rgba(255,255,255,0.55); }
+        .step-card__cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #CC0000;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            align-self: flex-start;
+            margin-top: 20px;
+            flex-shrink: 0;
+            transition: background 180ms ease, transform 180ms ease;
+        }
+        .step-card__cta:hover { background: #a80000; transform: translateY(-2px); }
+        .step-card__cta--final { background: #CC0000; }
+        .steps-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 24px;
+            position: relative;
+            z-index: 50;
+        }
+        .steps-dot {
+            width: 6px; height: 6px;
+            border-radius: 3px;
+            background: rgba(0,0,0,0.15);
+            transition: width 0.35s ease, background 0.35s ease;
+            cursor: default;
+        }
+        .steps-dot.active {
+            width: 22px;
+            background: #CC0000;
+        }
+        @media (max-width: 640px) {
+            .steps-stack { height: 360px; }
+            .step-card { padding: 28px 26px 24px; }
+            .step-card__title { font-size: 17px; }
+            .step-card__desc { font-size: 13px; }
+        }
+
+        /* Hero — remplit exactement le viewport sous le header */
+        section:first-of-type {
+            min-height: calc(100vh - 72px) !important;
+            padding-top: 0 !important;
+        }
+
+        /* ============================================================
+           TYPOGRAPHY — valeurs exactes de la référence
+        ============================================================ */
+        /* Hero H1 */
+        section:first-of-type h1 {
+            font-size: clamp(38px, 6.5vw, 76px) !important;
+            font-weight: 900 !important;
+            letter-spacing: -3px !important;
+            line-height: 1.0 !important;
+        }
+        /* Section H2 titles */
+        section h2 {
+            font-size: clamp(28px, 4vw, 44px) !important;
+            font-weight: 800 !important;
+            letter-spacing: -1.5px !important;
+            line-height: 1.1 !important;
+        }
+        /* Footer CTA H2 (plus grande) */
+        footer .bg-primary h2 {
+            font-size: clamp(32px, 5vw, 60px) !important;
+            letter-spacing: -2px !important;
+        }
+        /* Hero subtitle */
+        section:first-of-type p.text-xl {
+            font-size: 17px !important;
+            line-height: 1.65 !important;
+            color: rgba(255,255,255,0.82) !important;
+        }
+        /* Section subtitle paragraphs */
+        .ssub, section > div > p.text-slate-600, section > div > div > p.text-slate-600 {
+            font-size: 17px !important;
+            color: #666666 !important;
+            line-height: 1.65 !important;
+        }
+        /* Section tag labels — uppercase red pill */
+        .stag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #CC0000;
+            margin-bottom: 14px;
+        }
+        /* General button typography */
+        button { font-size: 14px; font-weight: 600; letter-spacing: -0.1px; }
+
+        /* ============================================================
+           SCROLL REVEAL ANIMATIONS
+        ============================================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: 0.1s; }
+        .reveal-d2 { transition-delay: 0.2s; }
+        .reveal-d3 { transition-delay: 0.3s; }
+        .reveal-d4 { transition-delay: 0.4s; }
+
+        /* ============================================================
+           RÉALISATIONS — proj-* components (ported from reference)
+        ============================================================ */
+        #realisations { padding: 110px 0; background: #F8F8F8 !important; }
+        .proj-slider-head {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            margin-bottom: 48px; gap: 24px; flex-wrap: wrap;
+        }
+        .proj-arrows { display: flex; gap: 8px; align-items: center; flex-shrink: 0; margin-top: 10px; }
+        .proj-arrow {
+            width: 40px; height: 40px; border: 1.5px solid #E8E8E8; border-radius: 8px;
+            background: white; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.3s ease; color: #1A1A1A;
+        }
+        .proj-arrow:hover:not(:disabled) { border-color: #CC0000; color: #CC0000; }
+        .proj-arrow:disabled { opacity: 0.3; cursor: default; }
+        .proj-arrow svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .proj-slider-inner { overflow: hidden; }
+        .proj-grid {
+            display: flex; gap: 20px;
+            transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .proj-card {
+            flex: 0 0 calc((100% - 40px) / 3);
+            background: white; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .proj-card:hover { transform: translateY(-5px); box-shadow: 0 24px 64px rgba(0,0,0,0.14); }
+        .proj-vis { height: 320px; position: relative; overflow: hidden; background: #E8E8E8; }
+        .proj-vis img {
+            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.4s ease; display: block;
+        }
+        .proj-card:hover .proj-vis img { transform: scale(1.04); }
+        .proj-vis::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 65%); z-index: 1;
+        }
+        .proj-badge {
+            position: absolute; top: 14px; left: 14px; z-index: 2;
+            background: #CC0000; color: white; font-size: 10px; font-weight: 700;
+            padding: 4px 10px; border-radius: 4px; letter-spacing: 0.5px;
+        }
+        .proj-info { padding: 22px; }
+        .proj-type {
+            font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #CC0000; margin-bottom: 6px;
+        }
+        .proj-title {
+            font-size: 17px; font-weight: 700; letter-spacing: -0.3px;
+            color: #1A1A1A; margin-bottom: 12px; line-height: 1.3;
+        }
+        .proj-meta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+        .proj-m { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #666666; }
+        .proj-m svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; flex-shrink: 0; }
+        .proj-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+        .proj-tag { font-size: 11px; font-weight: 600; color: #666666; background: #F0F0F0; padding: 3px 9px; border-radius: 4px; }
+        @media (max-width: 900px) { .proj-card { flex: 0 0 calc((100% - 20px) / 2); } }
+        @media (max-width: 600px) { .proj-card { flex: 0 0 85%; } }
+
+        /* ============================================================
+           CORRECTIONS — cohérence visuelle avec index.html
+        ============================================================ */
+        /* A — Conteneur uniforme */
+        .rs-container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+        @media (max-width: 768px) { .rs-container { padding: 0 20px; } }
+
+        /* F — Section padding uniforme */
+        .section-main { padding: 110px 0; }
+
+        /* E — Section header margin */
+        .shdr { margin-bottom: 60px; }
+
+        /* D — Texture grille sur sections sombres */
+        .dark-grid-bg { position: relative; }
+        .dark-grid-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+        }
+        .dark-grid-bg > * { position: relative; z-index: 1; }
+
+        /* C — FAQ accordion */
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.38s ease; }
+        .faq-item.open .faq-answer { max-height: 300px; }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+        .faq-icon { transition: transform 0.3s ease; display: inline-flex; }
+
+        /* ============================================================
+           SERVICES — Horizontal Scroll Cards
+        ============================================================ */
+        #services {
+            background: white;
+            padding: 110px 0 80px;
+            overflow: hidden;
+        }
+        .svc-header {
+            text-align: center;
+            margin-bottom: 56px;
+            padding: 0 40px;
+        }
+        .svc-scroll-wrap {
+            position: relative;
+        }
+        .svc-scroll-wrap::before,
+        .svc-scroll-wrap::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 120px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .svc-scroll-wrap::before { left: 0;  background: linear-gradient(to right, white 20%, transparent); }
+        .svc-scroll-wrap::after  { right: 0; background: linear-gradient(to left,  white 20%, transparent); }
+        .svc-scroll {
+            overflow: hidden;
+            padding: 16px 0 32px;
+        }
+        .svc-track {
+            display: flex;
+            gap: 24px;
+            width: max-content;
+            animation: svc-loop 32s linear infinite;
+        }
+        @keyframes svc-loop {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+        .svc-scroll-wrap:hover .svc-track { animation-play-state: paused; }
+        .svc-card {
+            flex-shrink: 0;
+            width: 280px;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            scroll-snap-align: start;
+            transition: transform 0.32s ease, box-shadow 0.32s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+        .svc-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 24px 52px rgba(0,0,0,0.13);
+        }
+        .svc-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+            -webkit-user-drag: none;
+            transition: transform 0.5s ease;
+        }
+        .svc-card:hover .svc-card-img { transform: scale(1.04); }
+        .svc-card-body {
+            padding: 22px 22px 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .svc-card-badge {
+            font-size: 10px; font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: #CC0000; display: block; margin-bottom: 8px;
+        }
+        .svc-card-title {
+            font-size: 17px; font-weight: 800;
+            letter-spacing: -0.4px; color: #1A1A1A;
+            margin: 0 0 6px; line-height: 1.2;
+        }
+        .svc-card-sub {
+            font-size: 13px; color: #888;
+            margin-bottom: 20px; flex: 1; line-height: 1.5;
+        }
+        .svc-card-cta {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #CC0000; color: white;
+            font-size: 12px; font-weight: 700; letter-spacing: 0.3px;
+            padding: 10px 18px; border-radius: 8px;
+            border: none; cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+            align-self: flex-start; font-family: inherit;
+        }
+        .svc-card-cta:hover { background: #aa0000; transform: translateY(-2px); }
+        .svc-card-cta svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+        @media (max-width: 600px) {
+            .svc-card { width: 240px; }
+            .svc-track { gap: 16px; }
+        }
+
+        /* ============================================================
+           RESPONSIVE — breakpoints 480px & 360px (manquants)
+        ============================================================ */
+
+        /* 1. Global container */
+        @media (max-width: 480px) {
+            .rs-container { padding: 0 16px; }
+        }
+
+        /* 2. Steps stack */
+        @media (max-width: 480px) {
+            .steps-stack { max-width: 100%; height: 300px; }
+            .step-card { padding: 20px 18px 16px; }
+            .step-card__bg-num { font-size: 52px; top: 12px; right: 12px; }
+            .step-card__title { font-size: 15px; }
+            .step-card__desc { font-size: 12px; }
+            .steps-dots { gap: 6px; margin-top: 16px; }
+        }
+
+        /* 3. Simulateur */
+        @media (max-width: 768px) {
+            .sim-card { padding: 28px 24px; }
+            .sim-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+        }
+        @media (max-width: 480px) {
+            .sim-card { padding: 20px 16px; }
+            .sim-grid { grid-template-columns: 1fr; gap: 12px; }
+            .sim-result { padding: 20px 16px; }
+        }
+
+        /* 4. Comparatif table */
+        @media (max-width: 768px) {
+            table { font-size: 13px; }
+            th, td { padding: 12px 10px !important; }
+        }
+        @media (max-width: 480px) {
+            th, td { padding: 8px 8px !important; font-size: 12px; }
+            .comp-check { font-size: 14px; }
+        }
+
+        /* 5. Services marquee */
+        @media (max-width: 480px) {
+            .svc-card { width: 220px; }
+            .svc-track { gap: 12px; }
+            .svc-card-img { height: 160px; }
+            .svc-scroll-wrap::before,
+            .svc-scroll-wrap::after { width: 60px; }
+        }
+        @media (max-width: 360px) {
+            .svc-card { width: 200px; }
+        }
+
+        /* 6. Logos marquee */
+        @media (max-width: 480px) {
+            .logos-marquee-wrap::before,
+            .logos-marquee-wrap::after { width: 60px; }
+            .logo-item { font-size: 12px; gap: 6px; }
+            .logo-item svg { width: 14px; height: 14px; }
+        }
+
+        /* 7. Reviews */
+        @media (max-width: 480px) {
+            .reviews-grid { gap: 12px; }
+            .review-card { padding: 16px; }
+            .reviews-badge { flex-direction: column; gap: 12px; text-align: center; }
+            .reviews-badge__num { font-size: 36px; }
+        }
+
+        /* 8. FAQ */
+        @media (max-width: 768px) {
+            .faq-item button { padding: 16px !important; }
+            .faq-item.open .faq-answer { max-height: 500px; }
+        }
+        @media (max-width: 480px) {
+            .faq-item button { padding: 14px 12px !important; font-size: 14px; }
+            .faq-answer > div { padding: 0 12px 16px !important; }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased" style="padding-top:72px">
+<!-- 1. Sticky Header -->
+<header class="sticky top-0 z-50 glass-effect border-b border-primary/10 px-4 md:px-10 py-4">
+<div class="max-w-[1200px] mx-auto flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="logo-mark-sq">
+<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
+<path d="M9 21V12h6v9"/>
+</svg>
+</div>
+<h1 class="text-xl font-black tracking-tight uppercase">Renova <span class="text-primary">Swiss</span></h1>
+</div>
+<nav class="hidden lg:flex items-center gap-8 text-sm font-semibold">
+<a class="hover:text-primary transition-colors" href="#services">Services</a>
+<a class="hover:text-primary transition-colors" href="#realisations">Réalisations</a>
+<a class="hover:text-primary transition-colors" href="#budget">Budget</a>
+<a class="hover:text-primary transition-colors" href="#faq">FAQ</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-primary hover:bg-red-700 text-white px-6 py-2.5 rounded-lg text-sm font-bold transition-all shadow-lg shadow-primary/20">
+                    Estimateur
+                </button>
+</div>
+</div>
+</header>
+<!-- 2. Hero Section -->
+<section class="relative min-h-[100svh] md:min-h-[870px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Luxury modern renovated Swiss apartment interior with mountain view" style='background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCPhVfTjtqrPmeLCSxweJkfBdzlry_xXhWUNupymp7CC_E0tZA7kcQyAQwx19PpYMUbLNBZeLq0fziSjbPk4Y5JvoCs4TwXXZUD7ayPzgsABlASzIY7IECgLDRC9P04ZgwDZEnF7CHczrVVHKd9PmfYiggtsbE445pVN7xzY3yG4aE0bKCuv7ZZsRac_vdzewR-Pbe916_3C1_4AtuepZ4YNu0HHp5-rneKinAQXA9OovoWQIgPVQVygDyjM6lbyJVH73W5gkOGu34");'></div>
+<div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+<div class="flex justify-center gap-6 mb-8">
+<span class="flex items-center gap-2 text-white/90 text-sm font-medium bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> Devis gratuit
+                </span>
+<span class="flex items-center gap-2 text-white/90 text-sm font-medium bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+<span class="material-symbols-outlined text-primary text-lg">person_pin</span> Interlocuteur unique
+                </span>
+</div>
+<h1 class="text-4xl md:text-7xl font-black text-white leading-tight mb-8 drop-shadow-lg reveal">
+                Rénovation d’appartement <br/><span class="text-primary italic">en Suisse romande</span>
+</h1>
+<p class="text-xl text-white/80 max-w-2xl mx-auto mb-10 reveal reveal-d1">
+                Transformez votre intérieur avec expertise et sérénité. De la conception à la réalisation finale, nous gérons tout votre projet.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center reveal reveal-d2">
+<button class="bg-primary hover:bg-red-700 text-white px-8 py-4 rounded-xl text-lg font-bold transition-all transform hover:scale-105">
+                    Demander mon devis
+                </button>
+<button class="bg-white hover:bg-slate-100 text-slate-900 px-8 py-4 rounded-xl text-lg font-bold transition-all border-2 border-transparent">
+                    Estimer mon projet
+                </button>
+</div>
+</div>
+</section>
+<!-- 3. Services -->
+<section id="services">
+<div class="svc-header">
+  <div class="stag">Services</div>
+  <h2 class="stitle">Nos Types de Rénovation</h2>
+  <p class="ssub">De la rénovation complète aux travaux ciblés — nous intervenons sur tous les corps d'état.</p>
+</div>
+<div class="svc-scroll-wrap">
+  <div class="svc-scroll">
+    <div class="svc-track" aria-hidden="false">
+      <div class="svc-card">
+        <img class="svc-card-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXAyhBuHq-_R91dbtoMo4mJBS50-J7tfAgeFiZfKbol4LSxJFfUk3yu8P7TQd7MqcY0Yy1X8pQplPXbXivR85iYCIbGdJXUhbN_Rj-AGAn6D-SG4nBCKeXCDeyab7UtMzMG4T7cNL_O9UvEQy52ca_cSNu-g4FBRFVtqRPiNvy6YiR7RZv4yBDV5OXJzqVXGaSFlH2W9JNnM-FUKuaaatj3PvbzCmH6me7822PhIQjMt_2fAcYbcC4Bn__zcgfepanYYziQ3-RtJ8" alt="Rénovation complète">
+        <div class="svc-card-body">
+          <span class="svc-card-badge">Clé en main</span>
+          <div class="svc-card-title">Rénovation complète</div>
+          <div class="svc-card-sub">Prise en charge totale de votre projet, du diagnostic à la livraison finale.</div>
+          <button class="svc-card-cta">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="svc-card">
+        <img class="svc-card-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx8lpDpjtXgnEBpp7DMuhVM2K2Iwx-TOsKP1KsJ8VP4vaKrHLkEIo01bAir0D-JwjYqw-KXcphsMUP9ku-vOqifdlOKAZV_DdIrHukZsHiuh5t96v_u7mpYl0_CP21QRms8wH6EkPFl7YCg9I_UPtWCTG1nRz-7F8mGurInT-ek-wX1fJ5_LjrxcpLZbq6-QCcmYhP-7XJjkPhEuvPiZxc5UiStNRHYsxCOLW6aLazPROsaaWjjACy_42zwQH4c_PFCJCuJdwWIAw" alt="Cuisine">
+        <div class="svc-card-body">
+          <span class="svc-card-badge">Sur mesure</span>
+          <div class="svc-card-title">Cuisine</div>
+          <div class="svc-card-sub">Agencement et design contemporain, plans 3D inclus, pose et finitions.</div>
+          <button class="svc-card-cta">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="svc-card">
+        <img class="svc-card-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqHxGXEHGbEYsh_LHKSPXdlvBkBgINBkEplTAxCAiJOEbs7BgWiklYjPudj9RBd9GYmx2vfvk_rS9WVkFPMjEm0GBtFweI1KGe82S3Cc2KwR33inqIEOSmQk_P-yzxJq5H5qlY05ww2avAfLsJD4yqjhTsz8NsIirug-2XAmH0DEsN9M6Bo9DIxWsTuA1K_M0A3x_eGaBbmDNDUY3AB6WDYlcWj19Z65XUr3mQPR-rUX_8fn2XsdXa_Kgi4ffzjgGCq3WxhEFmt1M" alt="Salle de bain">
+        <div class="svc-card-body">
+          <span class="svc-card-badge">Modernisation</span>
+          <div class="svc-card-title">Salle de bain</div>
+          <div class="svc-card-sub">Carrelage, sanitaires, douche à l'italienne — espaces pensés pour la détente.</div>
+          <button class="svc-card-cta">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="svc-card">
+        <img class="svc-card-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9Auv3AXlE8960LuOsTBRZMkXedF6VfKlzV52KVqBLP9krYizfbZrFNvfTkSJayxeDISF8J7Fdx-NnDn-7R2BSrvhGy1Svdy1LeBtDvOzRMM2U013DJvLGOffLuv2tw2uvFqMVAh2zu2dQb-qfR-efYOHTyfhO3DWeOr_t-3wmAASWnbIJrI3UFFj0-e3ncJyom8wiStPptuC6NhXQgsV20Dwcp_wST61QPQx4cLRo6liRNfPrX33HPhk_beiOdX7nUpS-RjHaRPA" alt="Sols et Peinture">
+        <div class="svc-card-body">
+          <span class="svc-card-badge">Premium</span>
+          <div class="svc-card-title">Sols &amp; Peinture</div>
+          <div class="svc-card-sub">Parquet, carrelage, enduits décoratifs — finitions haut de gamme garanties.</div>
+          <button class="svc-card-cta">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="svc-card">
+        <img class="svc-card-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqqlFf-JaBeWi0Gwnf4jBRW4OmUOJyMN2ZO6HnSDZwn_mWTV7XkZWrX45pMXSXOgGd-NIn8dtB8q14qYspvOLYnjslppU73cXy89ulVnvdMnGFDMB3U5hByrVajXtQSz68Q-h4oml0-39xd0IP1QvHBs1-UYh9j1uXTweCyF_VZFyOWUrr7VewuwT6euzJobu-CE8z4D0VH6KzX2eMKYDZFeohK93DJU70R4YeRH35Y1erQj3EwrQY_JBjzfp1x4OyZk6N89LwSd4" alt="Isolation">
+        <div class="svc-card-body">
+          <span class="svc-card-badge">Énergie</span>
+          <div class="svc-card-title">Isolation</div>
+          <div class="svc-card-sub">Isolation thermique et phonique, économies d'énergie et label Minergie.</div>
+          <button class="svc-card-cta">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <!-- Jeu dupliqué pour la boucle sans couture -->
+      <div class="svc-card" aria-hidden="true">
+        <img class="svc-card-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXAyhBuHq-_R91dbtoMo4mJBS50-J7tfAgeFiZfKbol4LSxJFfUk3yu8P7TQd7MqcY0Yy1X8pQplPXbXivR85iYCIbGdJXUhbN_Rj-AGAn6D-SG4nBCKeXCDeyab7UtMzMG4T7cNL_O9UvEQy52ca_cSNu-g4FBRFVtqRPiNvy6YiR7RZv4yBDV5OXJzqVXGaSFlH2W9JNnM-FUKuaaatj3PvbzCmH6me7822PhIQjMt_2fAcYbcC4Bn__zcgfepanYYziQ3-RtJ8" alt="">
+        <div class="svc-card-body">
+          <span class="svc-card-badge">Clé en main</span>
+          <div class="svc-card-title">Rénovation complète</div>
+          <div class="svc-card-sub">Prise en charge totale de votre projet, du diagnostic à la livraison finale.</div>
+          <button class="svc-card-cta">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="svc-card" aria-hidden="true">
+        <img class="svc-card-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx8lpDpjtXgnEBpp7DMuhVM2K2Iwx-TOsKP1KsJ8VP4vaKrHLkEIo01bAir0D-JwjYqw-KXcphsMUP9ku-vOqifdlOKAZV_DdIrHukZsHiuh5t96v_u7mpYl0_CP21QRms8wH6EkPFl7YCg9I_UPtWCTG1nRz-7F8mGurInT-ek-wX1fJ5_LjrxcpLZbq6-QCcmYhP-7XJjkPhEuvPiZxc5UiStNRHYsxCOLW6aLazPROsaaWjjACy_42zwQH4c_PFCJCuJdwWIAw" alt="">
+        <div class="svc-card-body">
+          <span class="svc-card-badge">Sur mesure</span>
+          <div class="svc-card-title">Cuisine</div>
+          <div class="svc-card-sub">Agencement et design contemporain, plans 3D inclus, pose et finitions.</div>
+          <button class="svc-card-cta">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="svc-card" aria-hidden="true">
+        <img class="svc-card-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqHxGXEHGbEYsh_LHKSPXdlvBkBgINBkEplTAxCAiJOEbs7BgWiklYjPudj9RBd9GYmx2vfvk_rS9WVkFPMjEm0GBtFweI1KGe82S3Cc2KwR33inqIEOSmQk_P-yzxJq5H5qlY05ww2avAfLsJD4yqjhTsz8NsIirug-2XAmH0DEsN9M6Bo9DIxWsTuA1K_M0A3x_eGaBbmDNDUY3AB6WDYlcWj19Z65XUr3mQPR-rUX_8fn2XsdXa_Kgi4ffzjgGCq3WxhEFmt1M" alt="">
+        <div class="svc-card-body">
+          <span class="svc-card-badge">Modernisation</span>
+          <div class="svc-card-title">Salle de bain</div>
+          <div class="svc-card-sub">Carrelage, sanitaires, douche à l'italienne — espaces pensés pour la détente.</div>
+          <button class="svc-card-cta">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="svc-card" aria-hidden="true">
+        <img class="svc-card-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9Auv3AXlE8960LuOsTBRZMkXedF6VfKlzV52KVqBLP9krYizfbZrFNvfTkSJayxeDISF8J7Fdx-NnDn-7R2BSrvhGy1Svdy1LeBtDvOzRMM2U013DJvLGOffLuv2tw2uvFqMVAh2zu2dQb-qfR-efYOHTyfhO3DWeOr_t-3wmAASWnbIJrI3UFFj0-e3ncJyom8wiStPptuC6NhXQgsV20Dwcp_wST61QPQx4cLRo6liRNfPrX33HPhk_beiOdX7nUpS-RjHaRPA" alt="">
+        <div class="svc-card-body">
+          <span class="svc-card-badge">Premium</span>
+          <div class="svc-card-title">Sols &amp; Peinture</div>
+          <div class="svc-card-sub">Parquet, carrelage, enduits décoratifs — finitions haut de gamme garanties.</div>
+          <button class="svc-card-cta">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="svc-card" aria-hidden="true">
+        <img class="svc-card-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqqlFf-JaBeWi0Gwnf4jBRW4OmUOJyMN2ZO6HnSDZwn_mWTV7XkZWrX45pMXSXOgGd-NIn8dtB8q14qYspvOLYnjslppU73cXy89ulVnvdMnGFDMB3U5hByrVajXtQSz68Q-h4oml0-39xd0IP1QvHBs1-UYh9j1uXTweCyF_VZFyOWUrr7VewuwT6euzJobu-CE8z4D0VH6KzX2eMKYDZFeohK93DJU70R4YeRH35Y1erQj3EwrQY_JBjzfp1x4OyZk6N89LwSd4" alt="">
+        <div class="svc-card-body">
+          <span class="svc-card-badge">Énergie</span>
+          <div class="svc-card-title">Isolation</div>
+          <div class="svc-card-sub">Isolation thermique et phonique, économies d'énergie et label Minergie.</div>
+          <button class="svc-card-cta">Demander un devis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<!-- 4. Réalisations -->
+<section id="realisations">
+<div class="rs-container">
+<div class="proj-slider-head reveal">
+<div>
+<div class="stag">Réalisations</div>
+<h2 class="font-black mb-3">Quelques projets réalisés</h2>
+<p class="ssub">Découvrez nos derniers chantiers livrés dans les délais et les budgets à Genève, Lausanne et dans toute la Suisse romande.</p>
+</div>
+<div class="proj-arrows">
+<button class="proj-arrow" id="proj-prev" aria-label="Précédent" disabled>
+<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+</button>
+<button class="proj-arrow" id="proj-next" aria-label="Suivant">
+<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+</button>
+</div>
+</div>
+<div class="proj-slider-inner">
+<div class="proj-grid" id="proj-track">
+<!-- Project 1 -->
+<div class="proj-card reveal">
+<div class="proj-vis">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuACy4umMhHOu1X3o6BzQ5mO8L3vLo-ZCzdNE4GanrrmW59u6-phszM9Tx1XMcVh-YBVFGmCUl6VEuRiKSdz3Mw6WVmR5RrJBmyv7KOSpavASgFlDjr0JPdxkyyvF5WywWvRXRyUvkGn2MkU9oCCuVnRMv8eqe8g90WHg_YqM-q379kV7cPOygCwQvlqcf2DDvwT83hBZyhxCnE1Lz4fD5id57XzPWG7Tg9MvCJ0j4ipfSAwRtoh8uW23T9iQjLA5GJdfYutv8Wb6BE" alt="Loft Champel Genève"/>
+<span class="proj-badge">Réalisé 2024</span>
+</div>
+<div class="proj-info">
+<div class="proj-type">Appartement</div>
+<div class="proj-title">Loft Contemporain Champel</div>
+<div class="proj-meta">
+<span class="proj-m"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Genève – Champel</span>
+<span class="proj-m"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>120 m²</span>
+<span class="proj-m"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>185'000 CHF</span>
+</div>
+<div class="proj-tags"><span class="proj-tag">Rénovation complète</span><span class="proj-tag">Clé en main</span></div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="proj-card reveal reveal-d1">
+<div class="proj-vis">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXsQQB-HqT4arIxqFaH-p11aHEWgy19DYivSzWNwaLgfU-QcqtRpphywN0_j7lHvKa0NzSBPBOLsMfVbGubSdXPtk0VkStN44wB_IbTQgQWI73LHKWvmFAOL5dqfRpLg67GVZp3JdEfFIaV9OYlhZBCPxNbJWRWP-wtjmAs4jYIfe4XxXB1E1b8US4iyWZrstDzHGL0Bg18Nmvt2ocvTOxe-_J27Rz6rNcbGobOFAue82N3l-nVZqMKxr-737TlrbJUVJQ0IoOfiY" alt="Attique Lausanne Ouchy"/>
+<span class="proj-badge">Réalisé 2024</span>
+</div>
+<div class="proj-info">
+<div class="proj-type">Appartement</div>
+<div class="proj-title">Attique Vue Lac</div>
+<div class="proj-meta">
+<span class="proj-m"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Lausanne – Ouchy</span>
+<span class="proj-m"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>85 m²</span>
+<span class="proj-m"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>95'000 CHF</span>
+</div>
+<div class="proj-tags"><span class="proj-tag">Cuisine</span><span class="proj-tag">Salle de bain</span></div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="proj-card reveal reveal-d2">
+<div class="proj-vis">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqoF-M0X6iDZ_8PMFc3jQfSVqnUCvFMdkbTSCopcRu6bPsl769bt-swwC3kh0M9lMuYfqpwDgEgPb-pcb8Wt2_UoWgDBgYMrBZvChRVl30GMX9uvnjQEF75e70OxhZAxjWBSlzR4s1-OIbqYhJszDWdITEvj-4KX5jjLtVt7CvPu636z7e1lDSXpOJiH9bvSSqLCc0O3JraGD6dP3VC5T6THYWex32171rQiVZDOE34jUtZLY9-YfBQ-kemZGMijoI83-5vzM45Ok" alt="Haussmannien Montreux"/>
+<span class="proj-badge">Réalisé 2023</span>
+</div>
+<div class="proj-info">
+<div class="proj-type">Appartement</div>
+<div class="proj-title">Haussmannien Moderne</div>
+<div class="proj-meta">
+<span class="proj-m"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Montreux – Centre</span>
+<span class="proj-m"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>145 m²</span>
+<span class="proj-m"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>240'000 CHF</span>
+</div>
+<div class="proj-tags"><span class="proj-tag">Sols</span><span class="proj-tag">Peinture</span><span class="proj-tag">Menuiserie</span></div>
+</div>
+</div>
+</div>
+</div>
+<div style="text-align:center;margin-top:40px;">
+<a href="#contact" class="section-cta">Demander mon devis <span class="material-symbols-outlined" style="font-size:16px;vertical-align:-3px">arrow_forward</span></a>
+</div>
+</div>
+</section>
+<!-- 5. Budget & Subventions -->
+<section class="section-main bg-white" id="budget">
+<div class="rs-container flex flex-col lg:flex-row items-center gap-16">
+<div class="lg:w-1/2 reveal">
+<div class="stag">Financement</div>
+<h2 class="font-black mb-6">Budget &amp; Subventions</h2>
+<p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                    Optimisez votre investissement ! En Suisse, de nombreuses subventions cantonales (Programme Bâtiment) et déductions fiscales sont disponibles pour vos travaux de rénovation énergétique.
+                </p>
+<ul class="space-y-4 mb-8">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">savings</span>
+<div>
+<p class="font-bold uppercase text-sm text-primary tracking-wider">Économies Directes</p>
+<p class="text-slate-600">Jusqu'à 30% de réduction d'impôts sur les travaux d'entretien.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">eco</span>
+<div>
+<p class="font-bold uppercase text-sm text-primary tracking-wider">Aides Cantonales</p>
+<p class="text-slate-600">Subventions directes pour l'isolation et les énergies renouvelables.</p>
+</div>
+</li>
+</ul>
+<a href="#estimateur" class="section-cta">Démarrer mon estimation <span class="material-symbols-outlined" style="font-size:16px;vertical-align:-3px">arrow_forward</span></a>
+</div>
+<div class="lg:w-1/2 w-full reveal reveal-d1">
+<div class="bg-slate-900 rounded-3xl p-8 text-white shadow-2xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/20 blur-3xl rounded-full"></div>
+<h3 class="text-2xl font-bold mb-8">Exemple d'optimisation</h3>
+<div class="space-y-6">
+<div class="flex justify-between items-center text-slate-400">
+<span>Coût brut des travaux</span>
+<span class="text-xl">CHF 100'000.-</span>
+</div>
+<div class="flex justify-between items-center text-green-400">
+<span class="flex items-center gap-2 italic">Subventions directes (moyenne)</span>
+<span class="text-xl">- CHF 12'000.-</span>
+</div>
+<div class="flex justify-between items-center text-green-400 pb-6 border-b border-white/10">
+<span class="flex items-center gap-2 italic">Déductions fiscales estimées</span>
+<span class="text-xl">- CHF 18'000.-</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xl font-bold">Coût net réel</span>
+<span class="text-3xl font-black text-green-400 italic">CHF 70'000.-</span>
+</div>
+</div>
+<p class="mt-8 text-xs text-slate-500 italic text-center">Estimation basée sur un taux d'imposition moyen et des travaux énergétiques éligibles.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Key Stats -->
+<section class="section-main bg-slate-900 text-white dark-grid-bg">
+<div class="rs-container">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+<div class="reveal">
+<p class="text-4xl md:text-5xl font-black text-primary mb-2 stat-num">+450</p>
+<p class="text-sm uppercase tracking-widest font-bold text-slate-400">Projets réalisés</p>
+</div>
+<div class="reveal reveal-d1">
+<p class="text-4xl md:text-5xl font-black text-primary mb-2 stat-num">25</p>
+<p class="text-sm uppercase tracking-widest font-bold text-slate-400">Ans d'expérience</p>
+</div>
+<div class="reveal reveal-d2">
+<p class="text-4xl md:text-5xl font-black text-primary mb-2 stat-num">100%</p>
+<p class="text-sm uppercase tracking-widest font-bold text-slate-400">Suivi Suisse</p>
+</div>
+<div class="reveal reveal-d3">
+<p class="text-4xl md:text-5xl font-black text-primary mb-2 stat-num">9.8/10</p>
+<p class="text-sm uppercase tracking-widest font-bold text-slate-400">Satisfaction client</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Scroll Stack Steps -->
+<section id="steps-section">
+  <div class="steps-sticky">
+    <div class="steps-hdr">
+      <div class="stag">Notre méthode</div>
+      <h2 class="font-black">Votre projet en 5 étapes</h2>
+    </div>
+    <div class="steps-stack">
+      <!-- Card 1 -->
+      <div class="step-card" style="z-index:1">
+        <span class="step-card__bg-num">01</span>
+        <div class="step-card__icon"><span class="material-symbols-outlined">architecture</span></div>
+        <div class="step-card__body">
+          <h3 class="step-card__title">Étude &amp; Diagnostic</h3>
+          <p class="step-card__desc">Audit technique complet de votre bien, identification des contraintes structurelles et devis détaillé sous 48h sans engagement de votre part.</p>
+        </div>
+        <a href="#contact" class="step-card__cta">Demander mon devis <span class="material-symbols-outlined" style="font-size:16px;vertical-align:-3px">arrow_forward</span></a>
+      </div>
+      <!-- Card 2 -->
+      <div class="step-card" style="z-index:2">
+        <span class="step-card__bg-num">02</span>
+        <div class="step-card__icon"><span class="material-symbols-outlined">palette</span></div>
+        <div class="step-card__body">
+          <h3 class="step-card__title">Design &amp; Matériaux</h3>
+          <p class="step-card__desc">Sélection des matériaux avec notre architecte d'intérieur, plans 3D de votre futur espace et validation de chaque choix avant le début des travaux.</p>
+        </div>
+        <a href="#contact" class="step-card__cta">Demander mon devis <span class="material-symbols-outlined" style="font-size:16px;vertical-align:-3px">arrow_forward</span></a>
+      </div>
+      <!-- Card 3 -->
+      <div class="step-card" style="z-index:3">
+        <span class="step-card__bg-num">03</span>
+        <div class="step-card__icon"><span class="material-symbols-outlined">assignment_turned_in</span></div>
+        <div class="step-card__body">
+          <h3 class="step-card__title">Autorisations &amp; Planification</h3>
+          <p class="step-card__desc">Gestion complète des permis de construire et démarches administratives, coordination des corps de métier et planning précis du chantier.</p>
+        </div>
+        <a href="#contact" class="step-card__cta">Demander mon devis <span class="material-symbols-outlined" style="font-size:16px;vertical-align:-3px">arrow_forward</span></a>
+      </div>
+      <!-- Card 4 -->
+      <div class="step-card" style="z-index:4">
+        <span class="step-card__bg-num">04</span>
+        <div class="step-card__icon"><span class="material-symbols-outlined">construction</span></div>
+        <div class="step-card__body">
+          <h3 class="step-card__title">Chantier &amp; Suivi</h3>
+          <p class="step-card__desc">Exécution par nos équipes qualifiées avec un interlocuteur unique dédié. Reporting hebdomadaire et accès à notre application de suivi en temps réel.</p>
+        </div>
+        <a href="#contact" class="step-card__cta">Demander mon devis <span class="material-symbols-outlined" style="font-size:16px;vertical-align:-3px">arrow_forward</span></a>
+      </div>
+      <!-- Card 5 -->
+      <div class="step-card step-card--final" style="z-index:5">
+        <span class="step-card__bg-num">05</span>
+        <div class="step-card__icon step-card__icon--gold"><span class="material-symbols-outlined">key</span></div>
+        <div class="step-card__body">
+          <h3 class="step-card__title">Réception &amp; Remise des clés</h3>
+          <p class="step-card__desc">Visite de réception contradictoire, levée des réserves, remise des clés et activation de la garantie décennale. Votre projet est livré conforme à vos attentes.</p>
+        </div>
+        <a href="#contact" class="step-card__cta step-card__cta--final">Demander mon devis <span class="material-symbols-outlined" style="font-size:16px;vertical-align:-3px">arrow_forward</span></a>
+      </div>
+    </div>
+    <div class="steps-dots">
+      <span class="steps-dot" data-step-dot="0"></span>
+      <span class="steps-dot" data-step-dot="1"></span>
+      <span class="steps-dot" data-step-dot="2"></span>
+      <span class="steps-dot" data-step-dot="3"></span>
+      <span class="steps-dot" data-step-dot="4"></span>
+    </div>
+  </div>
+</section>
+<!-- 8. Comparison Table -->
+<section class="section-main bg-white">
+<div class="rs-container">
+<div class="text-center shdr reveal"><div class="stag">Comparatif</div><h2 class="font-black">Pourquoi nous choisir ?</h2><p class="ssub">Comprendre la différence avant de choisir votre prestataire.</p></div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-slate-50 border-b-2 border-slate-200">
+<th class="p-6 text-left">Critères</th>
+<th class="p-6 text-center text-primary font-black bg-primary/5">Renova Swiss</th>
+<th class="p-6 text-center text-slate-400">Artisans Standards</th>
+<th class="p-6 text-center text-slate-400">Plateformes Online</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr>
+<td class="p-6 font-bold">Interlocuteur unique</td>
+<td class="p-6 text-center text-green-500"><span class="material-symbols-outlined">check_circle</span></td>
+<td class="p-6 text-center text-red-500"><span class="material-symbols-outlined">cancel</span></td>
+<td class="p-6 text-center text-red-500"><span class="material-symbols-outlined">cancel</span></td>
+</tr>
+<tr>
+<td class="p-6 font-bold">Gestion des permis</td>
+<td class="p-6 text-center text-green-500"><span class="material-symbols-outlined">check_circle</span></td>
+<td class="p-6 text-center text-red-500"><span class="material-symbols-outlined">cancel</span></td>
+<td class="p-6 text-center text-red-500"><span class="material-symbols-outlined">cancel</span></td>
+</tr>
+<tr>
+<td class="p-6 font-bold">Respect des délais garanti</td>
+<td class="p-6 text-center text-green-500"><span class="material-symbols-outlined">check_circle</span></td>
+<td class="p-6 text-center text-slate-400">Aléatoire</td>
+<td class="p-6 text-center text-red-500"><span class="material-symbols-outlined">cancel</span></td>
+</tr>
+<tr>
+<td class="p-6 font-bold">Garantie Suisse 10 ans</td>
+<td class="p-6 text-center text-green-500"><span class="material-symbols-outlined">check_circle</span></td>
+<td class="p-6 text-center text-green-500"><span class="material-symbols-outlined">check_circle</span></td>
+<td class="p-6 text-center text-slate-400">Variable</td>
+</tr>
+</tbody>
+</table>
+<div style="text-align:center;margin-top:40px;">
+<a href="#contact" class="section-cta">Demander mon devis <span class="material-symbols-outlined" style="font-size:16px;vertical-align:-3px">arrow_forward</span></a>
+</div>
+</div>
+</section>
+<!-- 9. Simulateur -->
+<section id="simulateur">
+  <div class="rs-container sim-wrap">
+    <div class="sim-hdr reveal" style="text-align:center; max-width:700px; margin:0 auto 52px;">
+      <div class="stag" style="color:rgba(255,130,130,0.9);">Simulateur</div>
+      <h2 class="stitle" style="color:#fff;">Estimez votre projet<br>en quelques clics</h2>
+      <p class="ssub" style="color:rgba(255,255,255,0.5); margin:0 auto;">Obtenez une fourchette budgétaire et le montant des aides potentielles en 30 secondes.</p>
+    </div>
+    <div class="sim-card reveal">
+      <form id="sim-form">
+        <div class="sim-grid">
+          <div class="sim-field">
+            <label>Type de bien</label>
+            <div class="sim-select-wrap">
+              <select id="s-bien" required>
+                <option value="">Choisir…</option>
+                <option value="maison">Maison individuelle</option>
+                <option value="appartement">Appartement</option>
+                <option value="villa">Villa / Propriété</option>
+                <option value="commercial">Local commercial</option>
+              </select>
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label>Type de rénovation</label>
+            <div class="sim-select-wrap">
+              <select id="s-type" required>
+                <option value="">Choisir…</option>
+                <option value="complete">Rénovation complète</option>
+                <option value="partielle">Rénovation partielle</option>
+                <option value="cuisine">Cuisine uniquement</option>
+                <option value="sdb">Salle de bain</option>
+                <option value="energetique">Rénovation énergétique</option>
+                <option value="finitions">Peinture &amp; finitions</option>
+              </select>
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label>Surface approximative</label>
+            <div class="sim-range-wrap">
+              <div class="sim-range-top">
+                <span class="sim-range-val" id="surf-val">120 m²</span>
+              </div>
+              <input type="range" id="s-surf" min="20" max="500" value="120" step="5">
+              <div class="sim-range-minmax"><span>20 m²</span><span>500 m²</span></div>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label>Budget envisagé</label>
+            <div class="sim-range-wrap">
+              <div class="sim-range-top">
+                <span class="sim-range-val" id="bud-val">150 000 CHF</span>
+              </div>
+              <input type="range" id="s-bud" min="10000" max="500000" value="150000" step="5000">
+              <div class="sim-range-minmax"><span>10 kCHF</span><span>500 kCHF</span></div>
+            </div>
+          </div>
+          <div class="sim-field">
+            <label>Code postal</label>
+            <input type="text" id="s-postal" placeholder="Ex. 1202" maxlength="4">
+          </div>
+          <div class="sim-field sim-field-cta">
+            <label style="opacity:0; user-select:none;">Calculer</label>
+            <button type="submit" class="sim-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Calculer mon estimation
+            </button>
+          </div>
+        </div>
+      </form>
+      <div class="sim-result" id="sim-result">
+        <div class="sim-res-title">Votre estimation personnalisée</div>
+        <div class="sim-res-grid">
+          <div class="sim-res-item">
+            <div class="sim-res-lbl">Fourchette budgétaire</div>
+            <div class="sim-res-val" id="res-budget">—</div>
+          </div>
+          <div class="sim-res-item">
+            <div class="sim-res-lbl">Aides potentielles</div>
+            <div class="sim-res-val green" id="res-aides">—</div>
+          </div>
+          <div class="sim-res-item">
+            <div class="sim-res-lbl">Coût net estimé</div>
+            <div class="sim-res-val red" id="res-net">—</div>
+          </div>
+        </div>
+        <div class="sim-res-note">Découvrez si vos travaux peuvent ouvrir droit à des aides ou à une optimisation fiscale.</div>
+        <div class="sim-res-ctas">
+          <a href="#contact" class="sim-res-btn-p">Recevoir mon estimation détaillée</a>
+          <a href="tel:+41225551234" class="sim-res-btn-s">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14h-.08z"/></svg>
+            Être rappelé
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 10. Logos Marquee -->
+<div class="logos-marquee-section">
+  <div class="logos-marquee-wrap">
+    <div class="logos-track">
+      <!-- set 1 -->
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>SIA</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>MINERGIE</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>AXA Assurances</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>SUVA</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>SuisseEnergie</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>ISO 9001</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Canton de Vaud</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>AEAI</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2M8 7V5a2 2 0 00-4 0v2"/></svg>Garantie Décennale</span>
+      <!-- set 2 — exact duplicate for seamless loop -->
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>SIA</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>MINERGIE</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>AXA Assurances</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>SUVA</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>SuisseEnergie</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>ISO 9001</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Canton de Vaud</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>AEAI</span>
+      <span class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2M8 7V5a2 2 0 00-4 0v2"/></svg>Garantie Décennale</span>
+    </div>
+  </div>
+</div>
+<!-- 11. FAQ Section -->
+<section class="section-main bg-background-light dark:bg-background-dark" id="faq">
+<div class="max-w-3xl mx-auto px-10">
+<div class="text-center shdr reveal">
+<div class="stag">FAQ</div>
+<h2 class="font-black">Vos Questions</h2>
+</div>
+<div class="space-y-4">
+<div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 reveal faq-item">
+<button class="flex items-center justify-between w-full text-left font-bold text-lg">
+<span>Quel est le prix moyen au m² pour une rénovation complète ?</span>
+<span class="material-symbols-outlined text-primary faq-icon">add</span>
+</button>
+<div class="faq-answer"><div class="mt-4 text-slate-600 leading-relaxed">
+                        Pour une rénovation standard de qualité en Suisse romande, comptez entre CHF 1'500.- et CHF 2'500.- par m², selon le choix des finitions et l'état initial du bâtiment.
+                    </div></div>
+</div>
+<div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 reveal reveal-d1 faq-item">
+<button class="flex items-center justify-between w-full text-left font-bold text-lg">
+<span>Combien de temps durent les travaux ?</span>
+<span class="material-symbols-outlined text-primary faq-icon">add</span>
+</button>
+<div class="faq-answer"><div class="mt-4 text-slate-600 leading-relaxed">
+                        Un rafraîchissement peut prendre 2 à 4 semaines, tandis qu'une rénovation complète avec modifications structurelles dure généralement 3 à 6 mois.
+                    </div></div>
+</div>
+<div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 reveal reveal-d2 faq-item">
+<button class="flex items-center justify-between w-full text-left font-bold text-lg">
+<span>Gérez-vous les demandes d'autorisation APA ?</span>
+<span class="material-symbols-outlined text-primary faq-icon">add</span>
+</button>
+<div class="faq-answer"><div class="mt-4 text-slate-600 leading-relaxed">
+                        Oui, nous nous occupons de tout le dossier technique et des relations avec les services du département des constructions de votre canton.
+                    </div></div>
+</div>
+<div style="text-align:center;margin-top:40px;">
+<a href="#contact" class="section-cta">Demander mon devis <span class="material-symbols-outlined" style="font-size:16px;vertical-align:-3px">arrow_forward</span></a>
+</div>
+</div>
+</section>
+<!-- 12. Google Reviews -->
+<section class="section-main bg-white" id="avis">
+<div class="rs-container">
+<div class="text-center shdr reveal">
+  <div class="stag">Avis Google</div>
+  <h2 class="font-black">Ce que disent nos clients</h2>
+  <p class="ssub">Des centaines de familles suisses nous ont fait confiance pour transformer leur intérieur.</p>
+</div>
+<!-- Badge note globale -->
+<div class="reviews-badge reveal">
+  <div class="reviews-badge__score">
+    <span class="reviews-badge__num">4.9</span>
+    <div class="reviews-badge__stars">
+      <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.76l-4 3.9.94 5.49L10 13.5l-4.94 2.65.94-5.49-4-3.9 5.61-.92z"/></svg>
+      <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.76l-4 3.9.94 5.49L10 13.5l-4.94 2.65.94-5.49-4-3.9 5.61-.92z"/></svg>
+      <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.76l-4 3.9.94 5.49L10 13.5l-4.94 2.65.94-5.49-4-3.9 5.61-.92z"/></svg>
+      <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.76l-4 3.9.94 5.49L10 13.5l-4.94 2.65.94-5.49-4-3.9 5.61-.92z"/></svg>
+      <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.76l-4 3.9.94 5.49L10 13.5l-4.94 2.65.94-5.49-4-3.9 5.61-.92z"/></svg>
+    </div>
+    <span class="reviews-badge__count">127 avis Google</span>
+  </div>
+  <div class="reviews-badge__g">
+    <svg viewBox="0 0 24 24" width="32" height="32"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+  </div>
+</div>
+<!-- Cards grille -->
+<div class="reviews-grid">
+  <!-- Review 1 -->
+  <div class="review-card reveal">
+    <div class="review-card__head">
+      <div class="review-avatar" style="background:#4285F4">ML</div>
+      <div>
+        <p class="review-name">Marie-Louise Favre</p>
+        <p class="review-date">Il y a 2 semaines</p>
+      </div>
+      <svg class="review-google-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+    </div>
+    <div class="review-stars">★★★★★</div>
+    <p class="review-text">« Renova Swiss a transformé notre appartement à Lausanne en 8 semaines chrono. L'interlocuteur unique, c'est vraiment la différence : on n'a jamais eu à courir après 5 artisans différents. Résultat impeccable, on recommande les yeux fermés. »</p>
+  </div>
+  <!-- Review 2 -->
+  <div class="review-card reveal reveal-d1">
+    <div class="review-card__head">
+      <div class="review-avatar" style="background:#34A853">TC</div>
+      <div>
+        <p class="review-name">Thomas Chappuis</p>
+        <p class="review-date">Il y a 1 mois</p>
+      </div>
+      <svg class="review-google-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+    </div>
+    <div class="review-stars">★★★★★</div>
+    <p class="review-text">« Cuisine entièrement refaite à Genève — délais respectés à la semaine près, budget tenu, finitions haut de gamme. Le suivi via leur application était rassurant. Je n'aurais pas fait mieux en cherchant des artisans séparément. »</p>
+  </div>
+  <!-- Review 3 -->
+  <div class="review-card reveal reveal-d2">
+    <div class="review-card__head">
+      <div class="review-avatar" style="background:#EA4335">SR</div>
+      <div>
+        <p class="review-name">Sophie Rochat</p>
+        <p class="review-date">Il y a 6 semaines</p>
+      </div>
+      <svg class="review-google-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+    </div>
+    <div class="review-stars">★★★★★</div>
+    <p class="review-text">« Rénovation complète d'un appartement des années 70 à Morges. Ils ont géré tout le dossier de permis sans que j'aie à lever le petit doigt. L'équipe était propre, ponctuelle et professionnelle du début à la fin. »</p>
+  </div>
+  <!-- Review 4 -->
+  <div class="review-card reveal">
+    <div class="review-card__head">
+      <div class="review-avatar" style="background:#9C27B0">PB</div>
+      <div>
+        <p class="review-name">Pierre Berset</p>
+        <p class="review-date">Il y a 2 mois</p>
+      </div>
+      <svg class="review-google-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+    </div>
+    <div class="review-stars">★★★★★</div>
+    <p class="review-text">« Salle de bain et chambre parents refaites à Nyon. Devis reçu en 36h, très détaillé. On a eu des surprises de structure en cours de chantier et Renova Swiss a tout géré sans surcoût caché. Vraiment sérieux. »</p>
+  </div>
+  <!-- Review 5 -->
+  <div class="review-card reveal reveal-d1">
+    <div class="review-card__head">
+      <div class="review-avatar" style="background:#FF9800">CM</div>
+      <div>
+        <p class="review-name">Céline Müller</p>
+        <p class="review-date">Il y a 3 mois</p>
+      </div>
+      <svg class="review-google-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+    </div>
+    <div class="review-stars">★★★★★</div>
+    <p class="review-text">« Rénovation énergétique complète à Pully — isolation, triple vitrage, PAC air-eau. Subventions MINERGIE gérées intégralement par leur équipe, on a touché CHF 14'000 d'aide. Facture finale bien en dessous de ce qu'on craignait. »</p>
+  </div>
+  <!-- Review 6 -->
+  <div class="review-card reveal reveal-d2">
+    <div class="review-card__head">
+      <div class="review-avatar" style="background:#009688">JD</div>
+      <div>
+        <p class="review-name">Jacques Dubois</p>
+        <p class="review-date">Il y a 4 mois</p>
+      </div>
+      <svg class="review-google-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+    </div>
+    <div class="review-stars">★★★★☆</div>
+    <p class="review-text">« Très bonne expérience globale pour la rénovation de notre villa à Rolle. Chargé de projet disponible et réactif. Un léger retard sur la livraison de la cuisine, mais compensé par leur réactivité pour tout régler. Je recommande. »</p>
+  </div>
+</div>
+<div style="text-align:center;margin-top:48px;">
+  <a href="#contact" class="section-cta">Demander mon devis <span class="material-symbols-outlined" style="font-size:16px;vertical-align:-3px">arrow_forward</span></a>
+</div>
+</div>
+</section>
+<!-- 13. Final CTA Footer -->
+<footer class="bg-slate-900 text-white pt-20 pb-10 dark-grid-bg">
+<div class="rs-container">
+<div class="bg-primary rounded-[3rem] p-10 md:p-20 text-center mb-20 relative overflow-hidden">
+<div class="absolute inset-0 bg-black/10"></div>
+<div class="relative z-10">
+<h2 class="text-4xl md:text-6xl font-black mb-8 italic">Parlons de votre projet</h2>
+<p class="text-xl mb-12 opacity-90">Rencontrez un expert Renova Swiss pour une visite gratuite à votre domicile.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-slate-900 text-white px-6 md:px-10 py-4 md:py-5 rounded-2xl font-black text-lg md:text-xl hover:bg-slate-800 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">mail</span> Demander un devis
+                        </button>
+<button class="bg-white text-primary px-6 md:px-10 py-4 md:py-5 rounded-2xl font-black text-lg md:text-xl hover:bg-slate-50 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">call</span> Être rappelé
+                        </button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12 mb-10">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-3 mb-6">
+<div class="logo-mark-sq">
+<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
+<path d="M9 21V12h6v9"/>
+</svg>
+</div>
+<h2 class="text-xl font-black uppercase">Renova <span class="text-primary">Swiss</span></h2>
+</div>
+<p class="text-slate-400 text-sm leading-relaxed">L'excellence de la rénovation helvétique à votre service pour transformer votre habitat en lieu d'exception.</p>
+</div>
+<div>
+<h4 class="font-bold mb-6 uppercase text-xs tracking-widest text-primary">Services</h4>
+<ul class="space-y-4 text-slate-400 text-sm">
+<li><a class="hover:text-white transition-colors" href="#">Rénovation complète</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Cuisine &amp; Salles de bain</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Isolation thermique</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Peinture &amp; Sols</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 uppercase text-xs tracking-widest text-primary">Zones</h4>
+<ul class="space-y-4 text-slate-400 text-sm">
+<li><a class="hover:text-white transition-colors" href="#">Genève &amp; Côte</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Lausanne &amp; Riviera</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Fribourg &amp; Bulle</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Neuchâtel &amp; Valais</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 uppercase text-xs tracking-widest text-primary">Contact</h4>
+<p class="text-slate-400 text-sm mb-4">Route de Lausanne 15, 1201 Genève</p>
+<p class="text-slate-400 text-sm mb-4">+41 22 555 12 34</p>
+<p class="text-slate-400 text-sm">contact@renovaswiss.ch</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+<p>© 2024 Renova Swiss. Tous droits réservés.</p>
+<div class="flex gap-8">
+<a class="hover:text-white transition-colors" href="#">Mentions légales</a>
+<a class="hover:text-white transition-colors" href="#">Politique de confidentialité</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+(function() {
+
+  /* ── Header scroll ── */
+  var hdr = document.querySelector('header');
+  window.addEventListener('scroll', function() {
+    hdr.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+/* ── Scroll reveal (IntersectionObserver) ── */
+  var revealEls = document.querySelectorAll('.reveal');
+  var revealObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(function(el) { revealObs.observe(el); });
+
+  /* ── Réalisations slider ── */
+  var track = document.getElementById('proj-track');
+  if (track) {
+    var projCards = track.querySelectorAll('.proj-card');
+    var projPrev = document.getElementById('proj-prev');
+    var projNext = document.getElementById('proj-next');
+    var projCur = 0;
+    var PROJ_VISIBLE = window.innerWidth < 600 ? 1 : (window.innerWidth < 900 ? 2 : 3);
+
+    function projCardW() {
+      return projCards[0].getBoundingClientRect().width + 20;
+    }
+    function projUpdate() {
+      track.style.transform = 'translateX(-' + (projCur * projCardW()) + 'px)';
+      projPrev.disabled = projCur === 0;
+      projNext.disabled = projCur >= projCards.length - PROJ_VISIBLE;
+    }
+    projPrev.addEventListener('click', function() { if (projCur > 0) { projCur--; projUpdate(); } });
+    projNext.addEventListener('click', function() { if (projCur < projCards.length - PROJ_VISIBLE) { projCur++; projUpdate(); } });
+    window.addEventListener('resize', function() {
+      PROJ_VISIBLE = window.innerWidth < 600 ? 1 : (window.innerWidth < 900 ? 2 : 3);
+      projCur = 0;
+      projUpdate();
+    });
+    projUpdate();
+  }
+
+  /* ── GSAP animations ── */
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* Stats counter */
+    document.querySelectorAll('.stat-num').forEach(function(el) {
+      var raw = el.textContent.trim();
+      var num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+      var isDecimal = raw.indexOf('.') >= 0;
+      if (isNaN(num)) return;
+      /* reset to zero immediately */
+      el.textContent = raw.replace(/[0-9]+(\.[0-9]+)?/, isDecimal ? '0.0' : '0');
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 82%',
+        once: true,
+        onEnter: function() {
+          var dur = 2000, t0 = performance.now();
+          function tick(now) {
+            var t = Math.min((now - t0) / dur, 1);
+            /* easeOutExpo */
+            var ease = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+            var current = ease * num;
+            el.textContent = raw.replace(/[0-9]+(\.[0-9]+)?/, isDecimal ? current.toFixed(1) : Math.round(current));
+            if (t < 1) requestAnimationFrame(tick);
+            else el.textContent = raw; /* snap to exact final value */
+          }
+          requestAnimationFrame(tick);
+        }
+      });
+    });
+
+    /* ── Scroll Stack Steps ── */
+    (function() {
+      var cards = gsap.utils.toArray('.step-card');
+      var dots  = document.querySelectorAll('.steps-dot');
+      var n = cards.length;
+      var scrollPerCard = 550;
+
+      gsap.set(cards, { y: '110%' });
+
+      function setDots(idx) {
+        dots.forEach(function(d, i) { d.classList.toggle('active', i <= idx); });
+      }
+
+      var tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#steps-section',
+          start: 'top top',
+          end: '+=' + (n * scrollPerCard),
+          pin: '.steps-sticky',
+          pinSpacing: true,
+          scrub: 1,
+          onUpdate: function(self) {
+            var idx = Math.min(n - 1, Math.floor(self.progress * n));
+            setDots(idx);
+          }
+        }
+      });
+
+      cards.forEach(function(card, i) {
+        var t = i * 1.15;
+        /* slide card in from below */
+        tl.to(card, { y: 0, duration: 0.9, ease: 'power3.out' }, t);
+        /* push previous cards up + scale them down slightly */
+        for (var j = 0; j < i; j++) {
+          tl.to(cards[j], {
+            y: '-' + ((i - j) * 14) + 'px',
+            scale: 1 - (i - j) * 0.028,
+            duration: 0.9,
+            ease: 'power3.out'
+          }, t);
+        }
+      });
+    })();
+
+    /* Service cards stagger batch */
+    gsap.set('.service-card', { y: 30, opacity: 0 });
+    ScrollTrigger.batch('.service-card', {
+      start: 'top 88%',
+      onEnter: function(batch) {
+        gsap.to(batch, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.1 });
+      },
+      once: true
+    });
+  }
+
+
+  /* ── FAQ accordion ── */
+  document.querySelectorAll('.faq-item').forEach(function(item) {
+    var btn = item.querySelector('button');
+    var ans = item.querySelector('.faq-answer');
+    btn.addEventListener('click', function() {
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i) {
+        i.classList.remove('open');
+        i.querySelector('.faq-answer').style.maxHeight = '0px';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+  /* Ouvrir le premier par défaut */
+  var firstFaq = document.querySelector('.faq-item');
+  if (firstFaq) {
+    firstFaq.classList.add('open');
+    firstFaq.querySelector('.faq-answer').style.maxHeight = firstFaq.querySelector('.faq-answer').scrollHeight + 'px';
+  }
+
+  /* ── Simulateur ── */
+  (function() {
+    var surfSlider = document.getElementById('s-surf');
+    var budSlider  = document.getElementById('s-bud');
+    var surfVal    = document.getElementById('surf-val');
+    var budVal     = document.getElementById('bud-val');
+    if (!surfSlider) return;
+
+    function fmtChf(n) {
+      return new Intl.NumberFormat('fr-CH', { minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n) + ' CHF';
+    }
+
+    surfSlider.addEventListener('input', function() {
+      surfVal.textContent = surfSlider.value + ' m²';
+    });
+    budSlider.addEventListener('input', function() {
+      var v = parseInt(budSlider.value);
+      budVal.textContent = v >= 1000 ? Math.round(v / 1000) + ' 000 CHF' : v + ' CHF';
+    });
+
+    document.getElementById('sim-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var bien = document.getElementById('s-bien').value;
+      var type = document.getElementById('s-type').value;
+      var surf = parseInt(surfSlider.value);
+
+      if (!bien || !type) {
+        alert('Veuillez sélectionner le type de bien et le type de rénovation.');
+        return;
+      }
+
+      var rates = {
+        maison:      { complete:2100, partielle:1100, energetique:1300, finitions:380, cuisine:null, sdb:null },
+        appartement: { complete:1850, partielle:950,  energetique:1050, finitions:320, cuisine:null, sdb:null },
+        villa:       { complete:2600, partielle:1400, energetique:1600, finitions:480, cuisine:null, sdb:null },
+        commercial:  { complete:2200, partielle:1250, energetique:1150, finitions:400, cuisine:null, sdb:null }
+      };
+      var fixed     = { cuisine: [24000, 62000], sdb: [14000, 38000] };
+      var subsidies = { complete:14, partielle:8, energetique:35, finitions:5, cuisine:0, sdb:5 };
+
+      var minCost, maxCost;
+      if (type === 'cuisine') {
+        minCost = fixed.cuisine[0]; maxCost = fixed.cuisine[1];
+      } else if (type === 'sdb') {
+        minCost = fixed.sdb[0]; maxCost = fixed.sdb[1];
+      } else {
+        var rate = (rates[bien] || rates.maison)[type] || 1500;
+        minCost = Math.round(rate * surf * 0.88);
+        maxCost = Math.round(rate * surf * 1.14);
+      }
+
+      var subPct = subsidies[type] || 0;
+      var subAmt = Math.round((minCost + maxCost) / 2 * subPct / 100);
+      var netMin = Math.round(minCost - subAmt * 0.9);
+      var netMax = Math.round(maxCost - subAmt * 1.1);
+
+      document.getElementById('res-budget').textContent = fmtChf(minCost) + ' – ' + fmtChf(maxCost);
+      document.getElementById('res-aides').textContent  = subPct > 0 ? '~' + subPct + '%  (' + fmtChf(subAmt) + ')' : 'Non applicable';
+      document.getElementById('res-net').textContent    = fmtChf(Math.max(0, netMin)) + ' – ' + fmtChf(Math.max(0, netMax));
+
+      var result = document.getElementById('sim-result');
+      result.classList.add('show');
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  })();
+
+})();
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+# Ignore everything by default
+*
+# Except our files
+!index.html
+!renovation-swiss.html
+!.gitignore
